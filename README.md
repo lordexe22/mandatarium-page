@@ -1,4 +1,4 @@
-# Tu Gestor
+# Gestorian
 
 Una aplicación de escritorio para Windows que agiliza la confección de trámites del automotor.
 
