@@ -2,7 +2,7 @@
 
 Una aplicación de escritorio para Windows que agiliza la confección de trámites del automotor.
 
-**Para descargarla: https://lordexe22.github.io/tu-gestor**
+**Para descargarla: https://lordexe22.github.io/gestorian**
 
 La app se actualiza sola: una vez instalada, cada versión nueva le llega al abrirla.
 

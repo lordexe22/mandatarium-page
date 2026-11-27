@@ -199,7 +199,7 @@
         <p class="bajada">Gestorian es una aplicación pensada para agilizar la confección de trámites del automotor.
           Automatiza parte de la carga de datos para completar documentos, formularios y herramientas de los portales
           oficiales de forma más rápida y eficiente, reduciendo los errores durante el proceso.</p>
-        <a class="descargar" id="descargar" href="https://github.com/lordexe22/tu-gestor/releases/latest/download/Gestorian-Setup.exe">
+        <a class="descargar" id="descargar" href="https://github.com/lordexe22/gestorian/releases/latest/download/Gestorian-Setup.exe">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
           <span><strong>Descargar para Windows</strong><small id="detalle-descarga">Última versión</small></span>
         </a>
@@ -343,7 +343,7 @@
   // El botón baja el instalador de la última versión publicada: GitHub redirige `latest/download/<nombre>` al de la
   // versión vigente, por eso el instalador se publica con un nombre fijo (`artifactName` en package.json). Esta
   // consulta sólo suma la versión y el tamaño; si GitHub no responde, el botón anda igual.
-  fetch('https://api.github.com/repos/lordexe22/tu-gestor/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+  fetch('https://api.github.com/repos/lordexe22/gestorian/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
     .then((respuesta) => (respuesta.ok ? respuesta.json() : Promise.reject(respuesta.status)))
     .then((version) => {
       const instalador = (version.assets || []).find((archivo) => /\.exe$/i.test(archivo.name));
