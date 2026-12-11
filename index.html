@@ -114,6 +114,14 @@
   .funcion h3 { margin: 0 0 6px; font-size: 1.05rem; color: var(--texto-fuerte); font-weight: 600; }
   .funcion p { margin: 0; color: var(--texto-suave); font-size: .96rem; }
 
+  /* Requisitos */
+  .lista-requisitos { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 900px; }
+  .lista-requisitos li { background: var(--bloque-fondo); border: 1px solid var(--bloque-borde); border-radius: var(--radio-grande); padding: 18px 20px; box-shadow: var(--bloque-sombra); }
+  .lista-requisitos h3 { margin: 0 0 4px; font-size: .82rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--acento-texto); }
+  .lista-requisitos p { margin: 0; color: var(--texto-suave); font-size: .96rem; }
+  .lista-requisitos strong { color: var(--texto-fuerte); font-weight: 600; }
+  .nota-requisitos { max-width: 900px; margin: 18px auto 0; color: var(--texto-suave); font-size: .95rem; text-align: center; }
+
   /* Pasos */
   .instalar { background: rgb(var(--rgb-negro) / 0.18); border-top: 1px solid var(--capa-3); border-bottom: 1px solid var(--capa-3); }
   .pasos { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: 24px; max-width: 820px; }
@@ -158,6 +166,7 @@
     .vitrina { order: -1; }
     .vitrina img { width: 150px; }
     .funciones { grid-template-columns: 1fr 1fr; }
+    .lista-requisitos { grid-template-columns: 1fr; }
     .aviso-windows { grid-template-columns: 1fr; }
     header nav { display: none; }
   }
@@ -184,6 +193,7 @@
     <a class="marca" href="#"><img src="icono.png" alt="">Mandatarium</a>
     <nav>
       <a href="#que-hace">Qué hace</a>
+      <a href="#requisitos">Requisitos</a>
       <a href="#instalar">Cómo se instala</a>
       <a href="#contacto">Contacto</a>
     </nav>
@@ -247,6 +257,32 @@
           <p>Cuando sale una versión nueva, la app se actualiza sola. No tenés que volver a descargar nada.</p>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section id="requisitos">
+    <div class="contenedor">
+      <div class="titulo-seccion">
+        <h2>Requisitos</h2>
+        <p>Lo que necesita tu computadora para usar Mandatarium.</p>
+      </div>
+      <ul class="lista-requisitos">
+        <li>
+          <h3>Sistema</h3>
+          <p><strong>Windows 10 o Windows 11, de 64 bits.</strong> No funciona en Windows 7, 8 ni 8.1, ni en Windows de 32 bits.</p>
+        </li>
+        <li>
+          <h3>Espacio</h3>
+          <p>Alrededor de <strong>1,5 GB libres</strong> en el disco.</p>
+        </li>
+        <li>
+          <h3>Internet</h3>
+          <p>Para crear la cuenta, recibir las actualizaciones y trabajar con los portales oficiales.</p>
+        </li>
+      </ul>
+      <p class="nota-requisitos">Para saber qué Windows tenés, hacé clic derecho en el botón Inicio y elegí <strong>Sistema</strong>:
+        ahí figuran la edición de Windows y el tipo de sistema. Si la computadora no es compatible, el instalador lo avisa
+        y no instala nada.</p>
     </div>
   </section>
 
