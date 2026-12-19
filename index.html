@@ -54,7 +54,7 @@
     --fuente: 'Roboto', 'Segoe UI', Tahoma, sans-serif;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 66px; }
   body {
     margin: 0;
     font-family: var(--fuente);
@@ -67,12 +67,14 @@
   .contenedor { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
 
   /* Encabezado */
-  header { padding: 18px 0; border-bottom: 1px solid var(--capa-3); }
+  /* Queda fijo arriba al bajar. El enlace de la sección que se está mirando va resaltado (`aria-current`, ver el script). */
+  header { position: sticky; top: 0; z-index: 10; padding: 14px 0; border-bottom: 1px solid var(--capa-3); background: rgb(26 26 46 / 0.86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
   header .contenedor { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
   .marca { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; color: var(--texto-fuerte); text-decoration: none; }
   .marca img { width: 36px; height: 36px; border-radius: 22%; box-shadow: 0 2px 8px var(--sombra-2); }
-  header nav a { color: var(--texto-suave); text-decoration: none; font-size: .95rem; margin-left: 22px; transition: color .15s; }
+  header nav a { color: var(--texto-suave); text-decoration: none; font-size: .95rem; margin-left: 22px; padding: 6px 0; border-bottom: 2px solid transparent; transition: color .15s, border-color .15s; }
   header nav a:hover { color: var(--acento-texto); }
+  header nav a[aria-current] { color: var(--texto-fuerte); border-bottom-color: var(--acento); }
 
   /* Portada */
   .portada { padding: 56px 0 64px; background: radial-gradient(900px 420px at 80% 10%, var(--acento-2), transparent 65%); }
@@ -100,17 +102,16 @@
   .vitrina img { width: min(300px, 70vw); height: auto; border-radius: 22%; box-shadow: 0 30px 60px var(--sombra-3), 0 0 0 1px var(--capa-4), 0 0 90px var(--acento-3); }
 
   /* Secciones */
-  section { padding: 56px 0; position: relative; scroll-margin-top: 8px; }
+  section { padding: 56px 0; position: relative; }
   /* Entre una sección y otra, una línea que se desvanece en las puntas: el fondo es uno solo en toda la página. */
   section::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: min(1000px, calc(100% - 40px)); height: 1px; background: linear-gradient(90deg, transparent, var(--acento-4) 50%, transparent); }
-  .titulo-seccion { max-width: 640px; margin: 0 0 32px; }
-  .titulo-seccion h2 { font-size: clamp(1.6rem, 3vw, 2rem); margin: 0 0 10px; color: var(--texto-fuerte); font-weight: 700; }
-  .titulo-seccion p { margin: 0; color: var(--texto-suave); font-size: 1.03rem; }
+  .titulo-seccion { margin: 0 0 26px; }
+  .titulo-seccion h2 { font-size: clamp(1.6rem, 3vw, 2rem); margin: 0; color: var(--texto-fuerte); font-weight: 700; }
 
-  .funciones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .funcion { background: var(--bloque-fondo); border: 1px solid var(--bloque-borde); border-radius: var(--radio-grande); padding: 22px 22px 24px; box-shadow: var(--bloque-sombra); transition: border-color .15s, background-color .15s; }
+  .funciones { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .funcion { display: grid; grid-template-columns: 46px 1fr; gap: 0 18px; align-content: start; background: var(--bloque-fondo); border: 1px solid var(--bloque-borde); border-radius: var(--radio-grande); padding: 22px 22px 24px; box-shadow: var(--bloque-sombra); transition: border-color .15s, background-color .15s; }
   .funcion:hover { border-color: var(--acento-4); background: var(--acento-2); }
-  .funcion .icono { width: 42px; height: 42px; border-radius: var(--radio); display: grid; place-items: center; background: var(--acento-3); color: var(--acento-texto); margin-bottom: 14px; }
+  .funcion .icono { grid-row: 1 / span 2; width: 46px; height: 46px; border-radius: var(--radio); display: grid; place-items: center; background: var(--acento-3); color: var(--acento-texto); }
   .funcion .icono svg { width: 22px; height: 22px; }
   .funcion h3 { margin: 0 0 6px; font-size: 1.05rem; color: var(--texto-fuerte); font-weight: 600; }
   .proximamente { display: inline-block; vertical-align: middle; font-size: .68rem; font-weight: 600; letter-spacing: .03em; color: var(--acento-texto); background: var(--acento-2); border: 1px solid var(--acento-3); padding: 1px 8px; border-radius: 999px; }
@@ -148,7 +149,7 @@
 
   /* Contacto */
   .tarjeta-contacto { border: 1px solid var(--bloque-borde); border-radius: 16px; padding: 40px 36px; box-shadow: var(--bloque-sombra); text-align: center; background: radial-gradient(600px 240px at 50% 0%, var(--acento-2), transparent 70%), var(--bloque-fondo); }
-  .tarjeta-contacto h2 { margin: 0 0 8px; font-size: clamp(1.5rem, 3vw, 1.9rem); color: var(--texto-fuerte); font-weight: 700; }
+  .tarjeta-contacto h3 { margin: 0 0 8px; font-size: clamp(1.25rem, 2.6vw, 1.5rem); color: var(--texto-fuerte); font-weight: 700; }
   .tarjeta-contacto p { margin: 0 auto 26px; max-width: 520px; color: var(--texto-suave); }
   .whatsapp { display: inline-flex; align-items: center; gap: 12px; background: linear-gradient(135deg, var(--exito), var(--exito-oscuro)); color: var(--blanco); text-decoration: none; font-weight: 600; font-size: 1.05rem; padding: 15px 26px; border-radius: var(--radio-grande); box-shadow: 0 8px 22px var(--exito-4); transition: transform .15s ease; }
   .whatsapp:hover { transform: translateY(-2px); }
@@ -162,13 +163,17 @@
     .portada .contenedor { grid-template-columns: 1fr; gap: 32px; }
     .vitrina { order: -1; justify-content: flex-start; }
     .vitrina img { width: 150px; }
-    .funciones { grid-template-columns: 1fr 1fr; }
     .aviso-windows { grid-template-columns: 1fr; }
-    header nav { display: none; }
   }
   @media (max-width: 560px) {
     .contenedor { padding: 0 16px; }
+    html { scroll-padding-top: 88px; }
+    header { padding: 10px 0 0; }
+    header .contenedor { flex-direction: column; align-items: stretch; gap: 4px; }
+    header nav { display: flex; justify-content: space-between; }
+    header nav a { margin: 0; font-size: .86rem; }
     .funciones { grid-template-columns: 1fr; }
+    .funcion { gap: 0 14px; padding: 18px 16px 20px; }
     .descargar { width: 100%; justify-content: center; padding: 16px 18px; }
     .paso { grid-template-columns: 38px 1fr; gap: 12px; }
     .numero { width: 38px; height: 38px; font-size: 1rem; }
@@ -179,6 +184,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .resaltado { animation: none; }
+    html { scroll-behavior: auto; }
     .descargar, .whatsapp, .funcion { transition: none; }
   }
 </style>
@@ -215,7 +221,6 @@
     <div class="contenedor">
       <div class="titulo-seccion">
         <h2>Características</h2>
-        <p>Lo repetitivo del trámite, resuelto desde un solo lugar.</p>
       </div>
       <div class="funciones">
         <article class="funcion">
@@ -266,7 +271,6 @@
     <div class="contenedor">
       <div class="titulo-seccion">
         <h2>Requisitos</h2>
-        <p>Lo que necesita tu computadora para usar Mandatarium.</p>
       </div>
       <ul class="lista-requisitos">
         <li>Windows 10 u 11 (64 bits)</li>
@@ -280,7 +284,6 @@
     <div class="contenedor">
       <div class="titulo-seccion">
         <h2>Instalación</h2>
-        <p>Son tres pasos y se hace una sola vez.</p>
       </div>
       <ol class="pasos">
         <li class="paso">
@@ -338,8 +341,11 @@
 
   <section id="contacto" class="contacto">
     <div class="contenedor">
+      <div class="titulo-seccion">
+        <h2>Contacto</h2>
+      </div>
       <div class="tarjeta-contacto">
-        <h2>¿Te trabaste en algún paso?</h2>
+        <h3>¿Te trabaste en algún paso?</h3>
         <p>Escribime por WhatsApp y lo resolvemos juntos.</p>
         <a class="whatsapp" id="whatsapp" href="#" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
@@ -356,6 +362,22 @@
 </footer>
 
 <script>
+  // La sección que se está mirando, marcada en el menú: la última que ya pasó el primer tercio de la ventana; al llegar
+  // al final de la página, la última de todas. En la portada no se marca ninguna.
+  const enlaces = [...document.querySelectorAll('header nav a')];
+  const marcarSeccion = () => {
+    const alFinal = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    const vistas = enlaces.filter((a) => {
+      const seccion = document.querySelector(a.hash);
+      return seccion && !seccion.hidden && (alFinal || seccion.getBoundingClientRect().top <= innerHeight / 3);
+    });
+    const actual = vistas[vistas.length - 1];
+    for (const a of enlaces) a === actual ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+  };
+  addEventListener('scroll', marcarSeccion, { passive: true });
+  addEventListener('resize', marcarSeccion);
+  addEventListener('load', marcarSeccion);
+
   // El número de WhatsApp, con código de país y sin espacios ni signos (Argentina: 549 + característica + número).
   // Vacío, la sección de contacto no se muestra.
   const WHATSAPP = '5493425546188';
