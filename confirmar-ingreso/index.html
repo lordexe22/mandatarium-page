@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confirmar el ingreso — Mandatarium</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1a1a2e">
+<link rel="icon" href="../icono.png">
+<style>
+  /* La página del enlace que llega por correo: al abrirla confirma la computadora nueva y lo dice. */
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; grid-template-rows: auto 1fr; font-family: 'Segoe UI', Roboto, Tahoma, sans-serif; color: #e8ecff; background: linear-gradient(135deg, #1a1a2e, #16213e 55%, #0f3460); line-height: 1.6; }
+  header { padding: 14px 20px; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+  .marca { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem; color: #ffffff; text-decoration: none; }
+  .marca img { width: 32px; height: 32px; border-radius: 22%; }
+  main { display: grid; place-items: center; padding: 24px 20px 12vh; }
+  .tarjeta { width: 100%; max-width: 480px; padding: 30px 32px; border: 1px solid rgba(255, 255, 255, .15); border-radius: 14px; background: rgba(255, 255, 255, .06); box-shadow: 0 18px 50px rgba(0, 0, 0, .35); }
+  h1 { margin: 0 0 10px; font-size: 1.45rem; line-height: 1.25; color: #ffffff; }
+  p { margin: 0; color: #c9d1e0; }
+</style>
+</head>
+<body>
+<header><a class="marca" href="../"><img src="../icono.png" alt="">Mandatarium</a></header>
+<main>
+  <div class="tarjeta" role="status" aria-live="polite">
+    <h1 id="titulo">Un momento…</h1>
+    <p id="texto"></p>
+    <noscript><p>Para confirmar, abra este enlace en un navegador con JavaScript habilitado.</p></noscript>
+  </div>
+</main>
+<script>
+  (function () {
+    var FUNCION = 'https://yjogxfesiudtyvprquhd.supabase.co/functions/v1/confirmar-acceso';
+    function mostrar(titulo, texto) {
+      document.getElementById('titulo').textContent = titulo;
+      document.getElementById('texto').textContent = texto;
+    }
+    function noValido() { mostrar('Este enlace ya no es válido', 'Solicite uno nuevo desde Mandatarium, con «Enviar de nuevo».'); }
+
+    var clave = location.hash.slice(1);
+    if (!/^[0-9a-f]{64}$/.test(clave)) { noValido(); return; }
+    fetch(FUNCION, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ clave: clave })
+    })
+      .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+      .then(function (r) {
+        if (r.confirmado !== true) { noValido(); return; }
+        mostrar('Ingreso confirmado', 'Mandatarium se abrirá en unos segundos en la computadora nueva. Ya puede cerrar esta página.');
+      })
+      .catch(function () { mostrar('No se pudo completar la operación', 'Revise la conexión a internet y vuelva a abrir el enlace.'); });
+  })();
+</script>
+</body>
+</html>
