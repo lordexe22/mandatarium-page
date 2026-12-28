@@ -117,7 +117,17 @@
   .funcion p { margin: 0; color: var(--texto-suave); font-size: .96rem; }
 
   /* Video */
-  .video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--fondo-1); border: 1px solid var(--bloque-borde); border-radius: var(--radio-grande); box-shadow: var(--bloque-sombra); }
+  .ver-video { position: relative; display: block; width: 100%; padding: 0; border: 1px solid var(--bloque-borde); border-radius: var(--radio-grande); overflow: hidden; background: var(--fondo-1); cursor: pointer; box-shadow: 0 30px 60px var(--sombra-3), 0 0 90px var(--acento-3); transition: transform .15s ease, border-color .15s; font-family: inherit; }
+  .ver-video:hover { transform: translateY(-2px); border-color: var(--acento-4); }
+  .ver-video:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+  .vitrina .ver-video img { display: block; width: 100%; height: auto; border-radius: 0; box-shadow: none; }
+  .ver-video .reproducir { position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px 9px 12px; border-radius: 999px; color: var(--blanco); font-size: .95rem; font-weight: 600; background: linear-gradient(135deg, var(--acento), var(--acento-oscuro)); box-shadow: 0 8px 26px var(--sombra-3); }
+  .ver-video .reproducir svg { width: 20px; height: 20px; }
+  .ver-video .duracion { position: absolute; right: 10px; bottom: 20px; padding: 2px 8px; border-radius: 5px; background: rgb(var(--rgb-negro) / .7); color: var(--blanco); font-size: .8rem; }
+  .ventana-video { width: min(1100px, calc(100vw - 32px), calc((100vh - 110px) * 16 / 9)); max-width: none; padding: 0; border: 0; background: transparent; overflow: visible; }
+  .ventana-video::backdrop { background: rgb(var(--rgb-negro) / .8); }
+  .ventana-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--radio-grande); background: var(--fondo-1); }
+  .ventana-video button { display: block; margin: 0 0 10px auto; padding: 8px 14px; border: 1px solid var(--bloque-borde); border-radius: var(--radio); background: var(--fondo-2); color: var(--blanco); font: inherit; font-size: .92rem; cursor: pointer; }
 
   /* Requisitos */
   .lista-requisitos { margin: 0; padding: 0 0 0 1.2em; display: grid; gap: 10px; color: var(--texto); font-size: 1.05rem; }
@@ -163,8 +173,7 @@
 
   @media (max-width: 860px) {
     .portada .contenedor { grid-template-columns: 1fr; gap: 32px; }
-    .vitrina { order: -1; justify-content: flex-start; }
-    .vitrina img { width: 150px; }
+    .vitrina { max-width: 560px; }
     .aviso-windows { grid-template-columns: 1fr; }
   }
   @media (max-width: 560px) {
@@ -215,15 +224,15 @@
           Automatiza parte de la carga de datos para completar documentos, formularios y herramientas de los portales
           oficiales de forma más rápida y eficiente, reduciendo los errores durante el proceso.</p>
       </div>
-      <div class="vitrina"><img src="icono.png" alt="Ícono de Mandatarium: un auto con un documento firmado"></div>
+      <div class="vitrina">
+        <button class="ver-video" id="ver-video" type="button" aria-label="Ver el video de presentación, 45 segundos">
+          <img src="video/portada.jpg" width="1280" height="720" alt="">
+          <span class="reproducir"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.500v15l12.500-7.500z"/></svg>Ver el video</span>
+          <span class="duracion">0:45</span>
+        </button>
+      </div>
     </div>
   </div>
-
-  <section aria-label="Video de presentación">
-    <div class="contenedor">
-      <video class="video" controls playsinline preload="metadata" width="1920" height="1080" poster="video/portada.jpg" src="video/mandatarium.mp4" aria-label="Video de presentación de Mandatarium, de 45 segundos, con música y sin voz"></video>
-    </div>
-  </section>
 
   <section id="caracteristicas">
     <div class="contenedor">
@@ -365,11 +374,23 @@
   </section>
 </main>
 
+<dialog class="ventana-video" id="ventana-video" aria-label="Video de presentación">
+  <button type="button">Cerrar</button>
+  <video controls playsinline preload="none" poster="video/portada.jpg" src="video/mandatarium.mp4"></video>
+</dialog>
+
 <footer>
   <div class="contenedor">Mandatarium · Para gestoría del automotor · <a href="terminos/">Términos y Condiciones</a> · <a href="privacidad/">Política de Privacidad</a></div>
 </footer>
 
 <script>
+  const ventanaVideo = document.getElementById('ventana-video');
+  const video = ventanaVideo.querySelector('video');
+  document.getElementById('ver-video').addEventListener('click', () => { ventanaVideo.showModal(); video.play(); });
+  ventanaVideo.querySelector('button').addEventListener('click', () => ventanaVideo.close());
+  ventanaVideo.addEventListener('click', (e) => { if (e.target === ventanaVideo) ventanaVideo.close(); });
+  ventanaVideo.addEventListener('close', () => video.pause());
+
   // La sección que se está mirando, marcada en el menú: la última que ya pasó el primer tercio de la ventana; al llegar
   // al final de la página, la última de todas. En la portada no se marca ninguna.
   const enlaces = [...document.querySelectorAll('header nav a')];
