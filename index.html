@@ -116,6 +116,9 @@
   .funcion h3 { margin: 0 0 6px; font-size: 1.05rem; color: var(--texto-fuerte); font-weight: 600; }
   .funcion p { margin: 0; color: var(--texto-suave); font-size: .96rem; }
 
+  /* Video */
+  .video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--fondo-1); border: 1px solid var(--bloque-borde); border-radius: var(--radio-grande); box-shadow: var(--bloque-sombra); }
+
   /* Requisitos */
   .lista-requisitos { margin: 0; padding: 0 0 0 1.2em; display: grid; gap: 10px; color: var(--texto); font-size: 1.05rem; }
   .lista-requisitos li::marker { color: var(--acento); }
@@ -215,6 +218,12 @@
       <div class="vitrina"><img src="icono.png" alt="Ícono de Mandatarium: un auto con un documento firmado"></div>
     </div>
   </div>
+
+  <section aria-label="Video de presentación">
+    <div class="contenedor">
+      <video class="video" controls playsinline preload="metadata" width="1920" height="1080" poster="video/portada.jpg" src="video/mandatarium.mp4" aria-label="Video de presentación de Mandatarium, de 45 segundos, con música y sin voz"></video>
+    </div>
+  </section>
 
   <section id="caracteristicas">
     <div class="contenedor">
