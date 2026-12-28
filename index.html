@@ -121,9 +121,11 @@
   .ver-video:hover { transform: translateY(-2px); border-color: var(--acento-4); }
   .ver-video:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
   .vitrina .ver-video img { display: block; width: 100%; height: auto; border-radius: 0; box-shadow: none; }
-  .ver-video .reproducir { position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px 9px 12px; border-radius: 999px; color: var(--blanco); font-size: .95rem; font-weight: 600; background: linear-gradient(135deg, var(--acento), var(--acento-oscuro)); box-shadow: 0 8px 26px var(--sombra-3); }
+  /* La franja al pie de la caja va en un azul de la familia del logo, para que no resalte más que él. */
+  .ver-video .reproducir { position: absolute; left: 0; right: 0; bottom: 0; height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--blanco); font-size: .95rem; font-weight: 600; background: #1b4583; border-top: 1px solid rgb(var(--rgb-blanco) / .12); transition: background-color .15s; }
+  .ver-video:hover .reproducir { background: #2355a0; }
   .ver-video .reproducir svg { width: 20px; height: 20px; }
-  .ver-video .duracion { position: absolute; right: 10px; bottom: 20px; padding: 2px 8px; border-radius: 5px; background: rgb(var(--rgb-negro) / .7); color: var(--blanco); font-size: .8rem; }
+  .ver-video .duracion { position: absolute; right: 14px; bottom: 11px; line-height: 22px; color: var(--blanco); font-size: .85rem; opacity: .8; }
   .ventana-video { width: min(1100px, calc(100vw - 32px), calc((100vh - 110px) * 16 / 9)); max-width: none; padding: 0; border: 0; background: transparent; overflow: visible; }
   .ventana-video::backdrop { background: rgb(var(--rgb-negro) / .8); }
   .ventana-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--radio-grande); background: var(--fondo-1); }
@@ -226,7 +228,7 @@
       </div>
       <div class="vitrina">
         <button class="ver-video" id="ver-video" type="button" aria-label="Ver el video de presentación, 45 segundos">
-          <img src="video/portada.jpg?v=3" width="1280" height="720" alt="">
+          <img src="video/portada-franja.jpg" width="1280" height="720" alt="">
           <span class="reproducir"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.500v15l12.500-7.500z"/></svg>Ver el video</span>
           <span class="duracion">0:45</span>
         </button>
